@@ -1,10 +1,13 @@
-from gradio_client import Client, handle_file
 import os
-from dotenv import load_dotenv
+import time
 import shutil
+from gradio_client import Client, handle_file
+from dotenv import load_dotenv
 
 load_dotenv()
 
+_PRIMARY_SPACE = os.getenv("VIDEO_GEN_SPACE", "zerogpu-aoti/wan2-2-fp8da-aoti-faster")
+_FALLBACK_SPACE = os.getenv("VIDEO_GEN_FALLBACK_SPACE", "linoyts/wan2-2-i2v-rCM")
 
 def generate_video_from_image(
     image_path: str,
