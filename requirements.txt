@@ -21,9 +21,8 @@ Pillow==9.5.0
 
 # ── Whisper (local transcription for subtitles) ────────────────────────────────
 openai-whisper
-django
-djangorestframework
-django-cors-headers
-djangorestframework-simplejwt
-fastapi
-uvicorn
+
+# ── Utility ────────────────────────────────────────────────────────────────────
+requests>=2.31.0
+# Note: django / djangorestframework are NOT used by this project (FastAPI only).
+# Remove them if they are listed – they add unnecessary weight.
