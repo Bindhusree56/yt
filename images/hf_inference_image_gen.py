@@ -13,16 +13,14 @@ load_dotenv()
 
 
 def generate_and_save_image(prompt: str, save_path: str) -> str:
-    """Generate an image from a text prompt using Qwen/Qwen-Image (fal-ai provider) and save it.
+    """Generate an image using the SDXL Space and save it to save_path.
 
     Args:
         prompt: text prompt
-        save_path: absolute or relative path to save PNG
+        save_path: path to save the PNG/WebP
     Returns:
-        The save_path
+        save_path
     """
-    os.makedirs(os.path.dirname(save_path) or ".", exist_ok=True)
-    client = _get_client()
-    image = client.text_to_image(prompt, model="Qwen/Qwen-Image")
-    image.save(save_path)
+    from images.image_gen import generate_image_from_prompt
+    generate_image_from_prompt(prompt=prompt, save_path=save_path)
     return save_path
