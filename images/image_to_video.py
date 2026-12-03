@@ -9,25 +9,36 @@ load_dotenv()
 _PRIMARY_SPACE = os.getenv("VIDEO_GEN_SPACE", "zerogpu-aoti/wan2-2-fp8da-aoti-faster")
 _FALLBACK_SPACE = os.getenv("VIDEO_GEN_FALLBACK_SPACE", "linoyts/wan2-2-i2v-rCM")
 
-def generate_video_from_image(
+
+def _extract_video_path(result) -> str:
+    """Extract local video filepath from Gradio predict output (str or dict)."""
+    if isinstance(result, str) and result:
+        return result
+    if isinstance(result, dict):
+        for key in ("video", "path"):
+            val = result.get(key)
+            if isinstance(val, str) and val:
+                return val
+            if isinstance(val, dict) and isinstance(val.get("path"), str):
+                return val["path"]
+    raise ValueError(f"Unexpected return format from Space: {result!r}")
+
+
+def _call_video_space(
+    space_name: str,
+    hf_token: str | None,
     image_path: str,
     prompt: str,
-    steps: int = 4,
-    duration_seconds: float = None,
-    negative_prompt: str = None,
-    guidance_scale: float = 1.0,
-    guidance_scale_2: float = 1.0,
-    seed: int = 42,
-    randomize_seed: bool = True,
-    space_name: str = "end9214/wan2-2-fp8da-aoti-faster",
-    api_name: str = "/generate_video",
+    steps: int,
+    duration_seconds: float | None,
+    negative_prompt: str | None,
+    guidance_scale: float,
+    guidance_scale_2: float,
+    seed: int,
+    randomize_seed: bool,
+    api_name: str,
 ) -> tuple[str, int]:
-    """
-    Calls the Wan 2.2 I2V Space's generate_video endpoint and downloads the resulting video.
-    Returns the local video path and the seed used.
-    """
-
-    client = Client(space_name, hf_token=os.getenv("HF_TOKEN_VIDEO"))
+    client = Client(space_name, hf_token=hf_token)
     inputs = {
         "input_image": handle_file(image_path),
         "prompt": prompt,
