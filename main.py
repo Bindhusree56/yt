@@ -37,6 +37,7 @@ def slugify(text: str, max_len: int = 40) -> str:
 
 
 def ensure_env_vars() -> None:
+    import shutil
     missing = []
     if not os.getenv("GROQ_API_KEY"):
         missing.append("GROQ_API_KEY (LLM)")
@@ -47,8 +48,26 @@ def ensure_env_vars() -> None:
     if missing:
         print("Warning: Missing environment variables -> " + ", ".join(missing))
         print(
-            "Set them in a .env file or your environment before running for full functionality."
+            "Set them in a .env file (copy .env.example) or your environment before running."
         )
+
+    # Check external tools
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        print("ERROR: ffmpeg not found in PATH. Install with: brew install ffmpeg")
+    else:
+        print(f"  ffmpeg:      {ffmpeg}")
+
+    magick_override = os.environ.get("IMAGEMAGICK_BINARY", "")
+    magick = magick_override if (magick_override and os.path.isfile(magick_override)) else shutil.which("magick")
+    if not magick:
+        # Try Homebrew ARM default
+        if os.path.isfile("/opt/homebrew/bin/magick"):
+            magick = "/opt/homebrew/bin/magick"
+    if not magick:
+        print("WARNING: ImageMagick (magick) not found. Subtitles will fail. Install with: brew install imagemagick")
+    else:
+        print(f"  imagemagick: {magick}")
 
 
 def pick_script_key(scripts: Dict[str, dict]) -> str:
