@@ -76,28 +76,40 @@ def generate_image_from_prompt(
     """
     from PIL import Image
 
-    Args:
-        prompt: Text prompt for image generation.
-        seed: Base seed for reproducibility.
-        randomize_seed: If True, overrides seed with a random value.
-        aspect_ratio: Desired output aspect ratio (e.g., "1:1", "16:9").
-        guidance_scale: Controls prompt adherence.
-        num_inference_steps: Number of diffusion steps.
-        prompt_enhance: Whether to enhance the prompt using LLM.
-        save_path: Local filename to save the generated image.
-        space_name: Hugging Face Space identifier (user/space).
-        api_name: Named API endpoint to invoke (must match your app).
+    primary = space_name or _PRIMARY_SPACE
+    os.makedirs(os.path.dirname(os.path.abspath(save_path)), exist_ok=True)
 
-    Returns:
-        The actual seed used for generation.
+    # 1. Primary with token, then anonymous if ZeroGPU quota exceeded
+    for use_token in [True, False]:
+        token_label = "with HF_TOKEN" if use_token else "anonymous (ZeroGPU bypass)"
+        try:
+            print(f"[image_gen] Trying {primary} ({token_label})...")
+            temp_path = _generate_with_flux(prompt=prompt, seed=seed, randomize_seed=randomize_seed, space_name=primary, use_token=use_token)
+            Image.open(temp_path).save(save_path)
+            print(f"[image_gen] Saved to {save_path} via {primary}")
+            return seed
+        except Exception as e:
+            err_msg = str(e)
+            print(f"[image_gen] {primary} ({token_label}) failed: {err_msg[:120]}")
+            if "ZeroGPU" not in err_msg and "quota" not in err_msg.lower() and use_token:
+                # If it's a general network glitch, retry once with sleep
+                time.sleep(retry_wait)
 
-    Example:
-        used_seed = generate_image_from_prompt("A serene mountain sunrise")
-        print(f"Image saved with seed {used_seed}")
-    """
-    hf_token = os.getenv("HF_TOKEN")
-    if not hf_token:
-        raise EnvironmentError("HF_TOKEN is not set in your environment.")
+    # 2. Fallback to SDXL-Lightning with token, then anonymous
+    print(f"[image_gen] Falling back to {_FALLBACK_SPACE}...")
+    last_err = None
+    for use_token in [True, False]:
+        token_label = "with HF_TOKEN" if use_token else "anonymous"
+        try:
+            print(f"[image_gen] Trying {_FALLBACK_SPACE} ({token_label})...")
+            temp_path = _generate_with_sdxl_lightning(prompt=prompt, space_name=_FALLBACK_SPACE, use_token=use_token)
+            Image.open(temp_path).save(save_path)
+            print(f"[image_gen] Saved to {save_path} via {_FALLBACK_SPACE}")
+            return seed
+        except Exception as e:
+            last_err = e
+            print(f"[image_gen] {_FALLBACK_SPACE} ({token_label}) failed: {e}")
+            time.sleep(retry_wait)
 
     client = Client(space_name, hf_token=hf_token)
     print("Available API endpoints and usage spec:")
