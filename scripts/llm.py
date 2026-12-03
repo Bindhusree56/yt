@@ -208,8 +208,32 @@ def generate_prompts_for_script(
 
         raw = ""
         try:
-            data = json.loads(raw)
-        except json.JSONDecodeError:
+            completion = client.chat.completions.create(
+                model=_SCRIPT_MODEL,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "You are an expert cinematic image prompt engineer. "
+                            "Use the full story context and the specified current segment to craft two distinct prompts. "
+                            "Also keep in mind understand the scripts correctly and then generate images prompt according to the scripts demand, mention gender too; also use creative words too if needed like a human cat, muscular <anything which is in the script> for objects."
+                            'Return ONLY strict JSON: {"image1":{"prompt":str}, "image2":{"prompt":str}}. '
+                            "Each prompt must be exactly one sentence, no quotes, no lists, no line breaks. "
+                            "Ensure the two prompts differ in angle/composition/mood, and maintain continuity with prior segments when provided."
+                        ),
+                    },
+                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+                ],
+                temperature=0.45,
+                max_completion_tokens=4096,
+                reasoning_effort="low",
+                top_p=1,
+                stream=False,
+                response_format={"type": "json_object"},
+            )
+            raw = completion.choices[0].message.content or ""
+            data = json.loads(_extract_json(raw))
+        except (json.JSONDecodeError, ValueError, Exception):
             # Fallback to a trimmed segment text for both prompts
             data = {
                 "image1": {"prompt": segment_text[:120]},
