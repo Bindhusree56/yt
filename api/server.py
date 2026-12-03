@@ -51,6 +51,8 @@ SESSIONS_ROOT = os.path.join(os.getcwd(), "sessions")
 VOICES_PATH = os.path.join(os.getcwd(), "voicegeneration", "voices.json")
 
 
+
+
 # -------- Status helpers --------
 
 
@@ -110,14 +112,26 @@ def generate_scripts_for_session(session_id: str) -> Dict[str, Dict]:
         scripts = get_llm_response(idea)
 
     if not scripts or not isinstance(scripts, dict):
-        raise RuntimeError("Failed to generate scripts")
+        raise RuntimeError(
+            "Failed to generate scripts after all retries. "
+            "The LLM may have returned malformed JSON or empty content. "
+            "Try again or check GROQ_API_KEY."
+        )
 
-    # Save separately too for debugging
+    # Filter to only valid (non-ERROR) scripts
+    valid_scripts = {k: v for k, v in scripts.items() if isinstance(v, dict) and v}
+    if not valid_scripts:
+        raise RuntimeError(
+            "LLM returned scripts but all were marked ERROR or empty. "
+            "Try regenerating scripts."
+        )
+
+    # Save separately too for debugging (full set including any ERROR keys)
     with open(os.path.join(session_dir, "scripts.json"), "w", encoding="utf-8") as f:
         json.dump(scripts, f, indent=2, ensure_ascii=False)
 
     st = _read_status(session_dir)
-    st.update({"state": "scripts_ready", "script_keys": list(scripts.keys())})
+    st.update({"state": "scripts_ready", "script_keys": list(valid_scripts.keys())})
     _write_status(session_dir, st)
     return scripts
 
