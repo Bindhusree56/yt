@@ -3,34 +3,103 @@ from dotenv import load_dotenv
 import os
 import json
 import re
+import time
 from typing import Optional
 
 load_dotenv()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-def get_llm_response(user_query):
-    completion = client.chat.completions.create(
-        model="meta-llama/llama-4-scout-17b-16e-instruct",
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "You must think of a story script according to user idea and generate exactly four scripts, output in JSON format as follows:\n"
-                    "{\n"
-                    "  \"script1\": { \"segment1\": \"...\", \"segment2\": \"...\", ... },\n"
-                    "  \"script2\": { ... },\n"
-                    "  \"script3\": { ... },\n"
-                    "  \"script4\": { ... }\n"
-                    "}\n\n"
-                    "Requirements for each script:\n"
-                    "1. Exactly 150 words total.\n"
-                    "2. Divide into segments labeled \"segment1\", \"segment2\", etc. there should be enough segments to cover the entire script.\n"
-                    "3. Each segment must contain exactly 15 words (split by whitespace).\n"
-                    "4. The scripts must have a start and a proper conclusion.\n"
-                    "5. If a script fails any constraint, its value must be the string \"ERROR\".\n"
-                    "6. If a user wants you to generate a script in Hindi language then that script in Hindi language and should contain a lot of funny words.\n"
-                    "7. Maximum only 6 segments\n\n"
-                    "Generate scripts based on the user's prompt."
+_groq_api_key = os.getenv("GROQ_API_KEY")
+if not _groq_api_key:
+    raise EnvironmentError(
+        "GROQ_API_KEY is not set. Add it to your .env file or environment."
+    )
+client = Groq(api_key=_groq_api_key)
+
+_SCRIPT_MODEL = "openai/gpt-oss-120b"
+_MAX_SCRIPT_RETRIES = 3
+
+
+def _extract_json(text: str) -> str:
+    """Strip markdown code fences and surrounding whitespace from an LLM reply."""
+    if text is None:
+        return ""
+    # Strip ```json ... ``` or ``` ... ``` fences
+    fenced = re.search(r"```(?:json)?\s*([\s\S]+?)\s*```", text)
+    if fenced:
+        return fenced.group(1).strip()
+    return text.strip()
+
+
+def _validate_scripts(scripts: dict) -> dict:
+    """Return only script keys whose values are non-empty dicts (not 'ERROR' strings)."""
+    valid = {}
+    for k, v in scripts.items():
+        if isinstance(v, dict) and v:
+            valid[k] = v
+    return valid
+
+
+def get_llm_response(user_query: str) -> Optional[dict]:
+    """Generate 4 candidate story scripts, retrying up to _MAX_SCRIPT_RETRIES times
+    on empty content, JSON errors, or all-ERROR responses.
+
+    Prompt rules (consistent):
+    - 6 segments per script, ~15 words each (~90 words total).
+    - Old contradictory '10 segments / 150 words' rule removed.
+    """
+    system_prompt = (
+        "You must think of a story script according to the user idea and generate exactly "
+        "four scripts. Output ONLY valid JSON in this exact format:\n"
+        "{\n"
+        "  \"script1\": { \"segment1\": \"...\", \"segment2\": \"...\", ... },\n"
+        "  \"script2\": { ... },\n"
+        "  \"script3\": { ... },\n"
+        "  \"script4\": { ... }\n"
+        "}\n\n"
+        "Requirements for EACH script:\n"
+        "1. Approximately 90 words total (aim for 6 segments of roughly 15 words each).\n"
+        "2. Use exactly 6 segments labeled \"segment1\" through \"segment6\".\n"
+        "3. Each segment should contain roughly 15 words; minor variation (12-18) is fine.\n"
+        "4. The script must have a clear beginning and a proper conclusion.\n"
+        "5. Do NOT set a script value to the string \"ERROR\"; if you cannot satisfy a "
+        "requirement, do your best and keep it as a valid dict.\n"
+        "6. If the user requests Hindi, write in Hindi (Devanagari script) with humorous phrasing.\n"
+        "Output ONLY the JSON object, no markdown, no extra text."
+    )
+
+    last_error: Optional[Exception] = None
+    for attempt in range(1, _MAX_SCRIPT_RETRIES + 1):
+        try:
+            completion = client.chat.completions.create(
+                model=_SCRIPT_MODEL,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_query},
+                ],
+                temperature=1,
+                max_completion_tokens=16000,  # reasoning tokens count; keep generous
+                reasoning_effort="low",
+                top_p=1,
+                stream=False,
+                response_format={"type": "json_object"},
+                stop=None,
+            )
+            raw_content = completion.choices[0].message.content
+
+            # Reasoning models may return empty content if all tokens were reasoning
+            if not raw_content or not raw_content.strip():
+                raise ValueError("LLM returned empty content (all tokens were reasoning).")
+
+            cleaned = _extract_json(raw_content)
+            scripts = json.loads(cleaned)
+
+            if not isinstance(scripts, dict) or not scripts:
+                raise ValueError(f"Parsed JSON is not a non-empty dict: {type(scripts)}")
+
+            valid = _validate_scripts(scripts)
+            if not valid:
+                raise ValueError(
+                    "All returned scripts were 'ERROR' or invalid. Retrying."
                 )
             },
             {
