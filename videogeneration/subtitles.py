@@ -196,10 +196,7 @@ def transcribe_to_items_whisper(
     except Exception as e:
         raise RuntimeError("openai-whisper is not installed. Run: pip install openai-whisper") from e
 
-    # Load model (auto-selects CUDA if available)
     model = whisper.load_model(model_size)
-
-    # Transcribe directly from video file (ffmpeg required)
     result = model.transcribe(video_path, language=language, verbose=False)
 
     items: List[Tuple[float, float, str]] = []
@@ -231,7 +228,7 @@ def auto_subtitle_with_whisper(
         video_path=video_path,
         items=items,
         output_path=output_path,
-        font=font,
+        font=font or _DEFAULT_FONT,
         fontsize=fontsize,
         color=color,
         stroke_color=stroke_color,
