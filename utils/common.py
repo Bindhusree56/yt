@@ -28,30 +28,11 @@ def run_tts(text: str, voice: str, out_path: str) -> None:
 def generate_image_with_fallback(prompt: str, save_path: str) -> None:
     """Generate an image with automatic two-tier fallback.
 
-    Tries HF inference first (quota-based), falls back to Gradio Space on error.
-
-    Args:
-        prompt: Text prompt for image generation
-        save_path: Path where the image will be saved
-
-    Raises:
-        RuntimeError: If both HF inference and fallback generation fail
+    Delegates entirely to image_gen.generate_image_from_prompt.
+    Raises RuntimeError if all attempts fail.
     """
-    from images.hf_inference_image_gen import (
-        generate_and_save_image as hf_generate_and_save_image,
-    )
     from images.image_gen import generate_image_from_prompt
-
-    try:
-        hf_generate_and_save_image(prompt, save_path)
-    except Exception as e:
-        # Fallback to local generator
-        try:
-            generate_image_from_prompt(prompt=prompt, save_path=save_path)
-        except Exception as e2:
-            raise RuntimeError(
-                f"Both HF inference and fallback image generation failed: hf_error={e}; fallback_error={e2}"
-            ) from e2
+    generate_image_from_prompt(prompt=prompt, save_path=save_path)
 
 
 def generate_video_with_retries(
@@ -60,20 +41,8 @@ def generate_video_with_retries(
     """Generate a video from an image with automatic retries and backoff.
 
     Uses environment variables for configuration:
-        VIDEO_GEN_WAIT_SECONDS: Seconds to wait between attempts (default: 10)
-        VIDEO_GEN_MAX_RETRIES: Maximum number of retry attempts (default: 5)
-
-    Args:
-        image_path: Path to the input image
-        prompt: Text prompt for video generation
-        duration_seconds: Target duration of the generated video
-        label: Label for logging purposes (default: "video")
-
-    Returns:
-        The filename of the generated video
-
-    Raises:
-        RuntimeError: If all retry attempts fail
+        VIDEO_GEN_WAIT_SECONDS: Seconds to wait between failed attempts (default: 5)
+        VIDEO_GEN_MAX_RETRIES: Maximum number of outer retry attempts (default: 1)
     """
     from images.image_to_video import generate_video_from_image
 
