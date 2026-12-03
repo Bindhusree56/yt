@@ -101,31 +101,27 @@ def get_llm_response(user_query: str) -> Optional[dict]:
                 raise ValueError(
                     "All returned scripts were 'ERROR' or invalid. Retrying."
                 )
-            },
-            {
-                "role": "user",
-                "content": user_query
-            }
-        ],
-        temperature=1,
-        max_completion_tokens=1024,
-        top_p=1,
-        stream=False,
-        response_format={"type": "json_object"},
-        stop=None
-    )
-    raw_content = completion.choices[0].message.content
-    try:
-        scripts = json.loads(raw_content)
-    except json.JSONDecodeError as e:
-        print("Error parsing JSON from LLM:", e)
-        scripts = None
 
-    if scripts:
-        with open("scripts.json", "w", encoding="utf-8") as f:
-            json.dump(scripts, f, indent=4, ensure_ascii=False)
+            # Save to scripts.json (CWD is set by caller / pushd context)
+            with open("scripts.json", "w", encoding="utf-8") as f:
+                json.dump(scripts, f, indent=4, ensure_ascii=False)
 
-    return scripts
+            return scripts  # may still contain ERROR-keyed entries; caller filters
+
+        except (json.JSONDecodeError, ValueError) as e:
+            last_error = e
+            print(f"[llm] attempt {attempt}/{_MAX_SCRIPT_RETRIES} failed: {e}")
+            if attempt < _MAX_SCRIPT_RETRIES:
+                time.sleep(2)
+        except Exception as e:
+            last_error = e
+            print(f"[llm] unexpected error on attempt {attempt}: {e}")
+            if attempt < _MAX_SCRIPT_RETRIES:
+                time.sleep(2)
+
+    print(f"[llm] all {_MAX_SCRIPT_RETRIES} attempts failed. Last error: {last_error}")
+    return None
+
 
 def generate_prompts_for_script(
     script_key: str,
@@ -210,29 +206,7 @@ def generate_prompts_for_script(
             "instruction": style_instruction,
         }
 
-        completion = client.chat.completions.create(
-            model="meta-llama/llama-4-scout-17b-16e-instruct",
-            messages=[
-                {
-                    "role": "system",
-                    "content": (
-                        "You are an expert cinematic image prompt engineer. "
-                        "Use the full story context and the specified current segment to craft two distinct prompts. "
-                        "Also keep in mind understand the scripts correctly and then generate images prompt according to the scripts demand, mention gender too; also use creative words too if needed like a human cat, muscular <anything which is in the script> for objects."
-                        'Return ONLY strict JSON: {"image1":{"prompt":str}, "image2":{"prompt":str}}. '
-                        "Each prompt must be exactly one sentence, no quotes, no lists, no line breaks. "
-                        "Ensure the two prompts differ in angle/composition/mood, and maintain continuity with prior segments when provided."
-                    ),
-                },
-                {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
-            ],
-            temperature=0.45,
-            max_completion_tokens=900,
-            top_p=1,
-            stream=False,
-            response_format={"type": "json_object"},
-        )
-        raw = completion.choices[0].message.content
+        raw = ""
         try:
             data = json.loads(raw)
         except json.JSONDecodeError:
