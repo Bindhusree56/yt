@@ -262,6 +262,7 @@ def generate_prompts_for_script(
 
     return result
 
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Generate detailed cinematic image prompts with full-script context")
