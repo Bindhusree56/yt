@@ -46,20 +46,23 @@ def generate_video_with_retries(
     """
     from images.image_to_video import generate_video_from_image
 
-    wait_s = float(os.getenv("VIDEO_GEN_WAIT_SECONDS", "10"))
-    max_retries = int(os.getenv("VIDEO_GEN_MAX_RETRIES", "5"))
+    wait_s = float(os.getenv("VIDEO_GEN_WAIT_SECONDS", "5"))
+    max_retries = int(os.getenv("VIDEO_GEN_MAX_RETRIES", "1"))
     attempt = 0
     last_err: Optional[Exception] = None
 
     while attempt <= max_retries:
-        if wait_s > 0:
+        if attempt > 0 and wait_s > 0:
             print(
-                f"Waiting {wait_s:.1f}s before generating {label} (attempt {attempt+1}/{max_retries+1})..."
+                f"Waiting {wait_s:.1f}s before retrying {label} (attempt {attempt+1}/{max_retries+1})..."
             )
             time.sleep(wait_s)
         try:
             name, _meta = generate_video_from_image(
-                image_path=image_path, prompt=prompt, duration_seconds=duration_seconds
+                image_path=image_path,
+                prompt=prompt,
+                duration_seconds=duration_seconds,
+                max_retries=1,
             )
             return name
         except Exception as e:
