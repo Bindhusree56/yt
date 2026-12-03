@@ -53,14 +53,20 @@ def _call_video_space(
     if negative_prompt is not None:
         inputs["negative_prompt"] = negative_prompt
 
-    result, used_seed = client.predict(**inputs, api_name=api_name)
-
-    if isinstance(result, dict) and "video" in result:
-        remote_video_path = result["video"]
+    res = client.predict(**inputs, api_name=api_name)
+    if isinstance(res, (tuple, list)) and len(res) >= 2:
+        result, used_seed = res[0], res[1]
     else:
-        raise ValueError(f"Unexpected return format: {result}")
+        result, used_seed = res, seed
 
-    print(f"Received video from Space: {remote_video_path}, seed used: {used_seed}")
+    remote_video_path = _extract_video_path(result)
+    seed_int = int(used_seed) if isinstance(used_seed, (int, float)) else seed
+    print(f"[image_to_video] Received video from {space_name}: {remote_video_path}, seed: {seed_int}")
+
+    output_filename = f"generated_{seed_int}.mp4"
+    shutil.copy(remote_video_path, output_filename)
+    print(f"[image_to_video] Saved as: {output_filename}")
+    return output_filename, seed_int
 
     output_filename = f"generated_{used_seed}.mp4"
     try:
