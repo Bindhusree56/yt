@@ -329,6 +329,68 @@ def run_pipeline(
 # ---------------- Endpoints ----------------
 
 
+@app.get("/api/health", summary="Health check: verify keys and tool availability")
+def api_health():
+    """Returns the status of environment keys and external tools."""
+    import subprocess
+
+    checks: Dict[str, object] = {}
+
+    # 1. GROQ_API_KEY
+    groq_key = os.getenv("GROQ_API_KEY", "")
+    checks["groq_api_key"] = "set" if groq_key else "MISSING – add to .env"
+
+    # Optionally ping Groq to verify it works
+    groq_ok = False
+    groq_error = None
+    if groq_key:
+        try:
+            from groq import Groq as _Groq
+            _c = _Groq(api_key=groq_key)
+            _c.chat.completions.create(
+                model="openai/gpt-oss-120b",
+                messages=[{"role": "user", "content": "hi"}],
+                max_completion_tokens=5,
+                reasoning_effort="low",
+                stream=False,
+            )
+            groq_ok = True
+        except Exception as e:
+            groq_error = str(e)
+    checks["groq_api_key_works"] = groq_ok if groq_key else "skipped (key missing)"
+    if groq_error:
+        checks["groq_error"] = groq_error
+
+    # 2. HF tokens
+    checks["hf_token"] = "set" if os.getenv("HF_TOKEN") else "MISSING – required for image generation"
+    checks["hf_token_video"] = "set" if os.getenv("HF_TOKEN_VIDEO") else "MISSING – required for video generation"
+
+    # 3. ffmpeg
+    ffmpeg = shutil.which("ffmpeg")
+    checks["ffmpeg"] = ffmpeg if ffmpeg else "NOT FOUND – install with 'brew install ffmpeg'"
+
+    # 4. ImageMagick (magick)
+    magick_override = os.getenv("IMAGEMAGICK_BINARY", "")
+    if magick_override and os.path.isfile(magick_override):
+        checks["imagemagick"] = magick_override
+    else:
+        magick = shutil.which("magick") or "/opt/homebrew/bin/magick"
+        checks["imagemagick"] = (
+            magick if os.path.isfile(magick) else
+            "NOT FOUND – install with 'brew install imagemagick'"
+        )
+
+    # 5. Subtitle font
+    checks["subtitle_font"] = _SUBTITLE_FONT
+
+    # Overall status
+    missing = [k for k, v in checks.items() if isinstance(v, str) and "MISSING" in v or isinstance(v, str) and "NOT FOUND" in v]
+    checks["status"] = "ok" if not missing else f"degraded – fix: {missing}"
+
+    status_code = 200 if not missing else 207
+    return JSONResponse(content=checks, status_code=status_code)
+
+
 @app.post("/api/sessions", summary="Create a session from an idea")
 def api_create_session(payload: Dict[str, str]):
     idea = (payload or {}).get("idea", "").strip()
@@ -349,7 +411,12 @@ def api_generate_scripts(payload: Dict[str, str]):
                 status_code=400, detail="Provide 'session_id' or 'idea'"
             )
         session_id = create_session(idea)
-    scripts = generate_scripts_for_session(session_id)
+    try:
+        scripts = generate_scripts_for_session(session_id)
+    except RuntimeError as e:
+        # Surface LLM failure clearly to the frontend instead of a 500 with traceback
+        raise HTTPException(status_code=503, detail=str(e))
+
     ordered_keys = sorted(
         [k for k, v in scripts.items() if isinstance(v, dict)],
         key=lambda s: (
