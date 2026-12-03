@@ -1,5 +1,6 @@
-import edge_tts
 import asyncio
+import os
+import edge_tts
 
 async def generate_audio(text, voice="bn-IN-BashkarNeural", output_file="output.mp3"):
     communicator = edge_tts.Communicate(text=text, voice=voice, rate="+10%")
