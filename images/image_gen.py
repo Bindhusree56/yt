@@ -1,9 +1,64 @@
+"""
+Image generation with dual-tier fast Hugging Face Spaces:
+  1. Primary: black-forest-labs/FLUX.1-schnell (super fast FLUX 1024x1024, ~3s)
+  2. Fallback: AP123/SDXL-Lightning (fast 4-step SDXL 1024x1024, ~4s)
+
+Includes automatic ZeroGPU quota recovery: if an HF token hits its daily quota,
+it automatically falls back to anonymous client requests so generation never blocks.
+"""
+
 import os
-from gradio_client import Client
+import time
 from dotenv import load_dotenv
-from PIL import Image
 
 load_dotenv()
+
+_PRIMARY_SPACE = os.getenv("IMAGE_GEN_SPACE", "black-forest-labs/FLUX.1-schnell")
+_FALLBACK_SPACE = "AP123/SDXL-Lightning"
+
+
+def _generate_with_flux(prompt: str, seed: int = 0, randomize_seed: bool = True, space_name: str = _PRIMARY_SPACE, use_token: bool = True) -> str:
+    from gradio_client import Client
+    hf_token = os.getenv("HF_TOKEN") if use_token else None
+    client = Client(space_name, hf_token=hf_token)
+    result = client.predict(
+        prompt=prompt,
+        seed=int(seed),
+        randomize_seed=bool(randomize_seed),
+        width=1024,
+        height=1024,
+        num_inference_steps=4,
+        api_name="/infer",
+    )
+    if isinstance(result, (tuple, list)):
+        img_info = result[0]
+    else:
+        img_info = result
+
+    if isinstance(img_info, dict) and "path" in img_info:
+        return img_info["path"]
+    elif isinstance(img_info, str):
+        return img_info
+    else:
+        raise ValueError(f"Unexpected result format from FLUX Space: {type(img_info)}: {img_info}")
+
+
+def _generate_with_sdxl_lightning(prompt: str, space_name: str = _FALLBACK_SPACE, use_token: bool = True) -> str:
+    from gradio_client import Client
+    hf_token = os.getenv("HF_TOKEN") if use_token else None
+    client = Client(space_name, hf_token=hf_token)
+    result = client.predict(
+        prompt,
+        "4-Step",
+        api_name="/generate_image",
+    )
+    if isinstance(result, dict) and "path" in result:
+        return result["path"]
+    elif isinstance(result, str):
+        return result
+    else:
+        raise ValueError(f"Unexpected result format from SDXL-Lightning: {type(result)}: {result}")
+
 
 def generate_image_from_prompt(
     prompt: str,
