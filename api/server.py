@@ -1,19 +1,24 @@
 import os
 import json
+import sys
+import shutil
 import uuid
 from datetime import datetime
 from typing import Dict, List, Optional
 
 from fastapi import FastAPI, BackgroundTasks, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Reuse existing pipeline pieces
 from scripts.llm import get_llm_response, generate_prompts_for_script
 from images.image_gen import generate_image_from_prompt
 from videogeneration.combine import combine_two_videos
 from videogeneration.images_slideshow import build_segment_from_images
-from videogeneration.subtitles import auto_subtitle_with_whisper
+from videogeneration.subtitles import auto_subtitle_with_whisper, _DEFAULT_FONT as _SUBTITLE_FONT
 from utils.common import (
     run_tts,
     generate_image_with_fallback,
