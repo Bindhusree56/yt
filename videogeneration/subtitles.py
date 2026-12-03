@@ -138,14 +138,13 @@ def burn_subtitles_from_items(
                 text,
                 fontsize=fontsize,
                 color=color,
-                font=font or "Segoe UI",  # good default on Windows
+                font=effective_font,
                 method="caption",
                 align="center",
                 size=(box_w, None),
                 stroke_color=stroke_color,
                 stroke_width=stroke_width,
             )
-            # Center horizontally; place near bottom with margin
             txt = txt.set_start(start).set_duration(dur).set_position(("center", H - margin_bottom - txt.h))
             subs.append(txt)
 
@@ -189,11 +188,11 @@ def transcribe_to_items_whisper(
     language: Optional[str] = None,
 ) -> List[Tuple[float, float, str]]:
     """
-    Transcribe a video to timed subtitle items using OpenAI Whisper (local 'openai-whisper' package).
+    Transcribe a video to timed subtitle items using OpenAI Whisper.
     Returns a list of (start_sec, end_sec, text).
     """
     try:
-        import whisper  # lazy import
+        import whisper
     except Exception as e:
         raise RuntimeError("openai-whisper is not installed. Run: pip install openai-whisper") from e
 
