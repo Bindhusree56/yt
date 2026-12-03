@@ -300,22 +300,43 @@ def main():
                 segment_video_path = os.path.join(seg_dir, f"{seg_key}.mp4")
 
                 try:
-                    print("Generating video 1 from image 1...")
-                    vid1_name = generate_video_with_retries(
-                        image_path=os.path.basename(img1_path),
-                        prompt=prompt1,
-                        duration_seconds=half,
-                        label="video 1",
-                    )
-                    vid1_path = os.path.join(seg_dir, vid1_name)
-                    vid1_path = adjust_video_to_duration(vid1_path, half)
+                    # Change CWD to seg_dir for video generation so files save inside the segment
+                    os.chdir(seg_dir)
+                    try:
+                        print("Generating video 1 from image 1...")
+                        vid1_name = generate_video_with_retries(
+                            image_path=os.path.basename(img1_path),
+                            prompt=prompt1,
+                            duration_seconds=half,
+                            label="video 1",
+                        )
+                        vid1_path = os.path.join(seg_dir, vid1_name)
+                        vid1_path = adjust_video_to_duration(vid1_path, half)
 
-                    print("Generating video 2 from image 2...")
-                    vid2_name = generate_video_with_retries(
-                        image_path=os.path.basename(img2_path),
-                        prompt=prompt2,
-                        duration_seconds=half,
-                        label="video 2",
+                        print("Generating video 2 from image 2...")
+                        vid2_name = generate_video_with_retries(
+                            image_path=os.path.basename(img2_path),
+                            prompt=prompt2,
+                            duration_seconds=half,
+                            label="video 2",
+                        )
+                        vid2_path = os.path.join(seg_dir, vid2_name)
+                        vid2_path = adjust_video_to_duration(vid2_path, half)
+                    finally:
+                        os.chdir(session_dir)
+
+                    # 5) Combine the two videos and attach the segment audio
+                    print("Combining videos and attaching audio for segment...")
+                    combine_two_videos(vid1_path, vid2_path, audio_path, segment_video_path)
+                    segment_output_paths.append(segment_video_path)
+                    print(f"Completed {seg_key}: {segment_video_path}")
+                except Exception as vid_err:
+                    print(
+                        f"Video generation failed for {seg_key} ({vid_err}); "
+                        "falling back to images mode (zoom slideshow)..."
+                    )
+                    build_segment_from_images(
+                        [img1_path, img2_path], audio_path, segment_video_path
                     )
                     vid2_path = os.path.join(seg_dir, vid2_name)
                     vid2_path = adjust_video_to_duration(vid2_path, half)
