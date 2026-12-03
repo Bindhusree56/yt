@@ -111,35 +111,14 @@ def generate_image_from_prompt(
             print(f"[image_gen] {_FALLBACK_SPACE} ({token_label}) failed: {e}")
             time.sleep(retry_wait)
 
-    client = Client(space_name, hf_token=hf_token)
-    print("Available API endpoints and usage spec:")
-    print(client.view_api())
-
-    # Call the remote inference function
-    image_path, used_seed = client.predict(
-        prompt=prompt,
-        seed=seed,
-        randomize_seed=randomize_seed,
-        aspect_ratio=aspect_ratio,
-        guidance_scale=guidance_scale,
-        num_inference_steps=num_inference_steps,
-        prompt_enhance=prompt_enhance,
-        api_name=api_name
+    raise RuntimeError(
+        f"[image_gen] Both primary ({primary}) and fallback ({_FALLBACK_SPACE}) failed. Last error: {last_err}"
     )
-
-    print(f"Generated image stored temporarily at: {image_path}")
-    print(f"Seed used: {used_seed}")
-
-    try:
-        image = Image.open(image_path)
-        image.save(save_path)
-        print(f"Image successfully saved as: {save_path}")
-    except Exception as e:
-        raise RuntimeError(f"Failed to open or save the image: {e}") from e
-
-    return used_seed
-
 
 
 if __name__ == "__main__":
-    generate_image_from_prompt("From a low-angle, the lion is seen lunging forward in pursuit, its body low to the ground, as the bear's legs blur while running through the dense underbrush with trees framing the scene, in a cinematic naturalistic illustration style with a cohesive color palette, soft rim lighting, and volumetric atmosphere.")
+    generate_image_from_prompt(
+        "A cute puppy playing in a meadow with flowers, cinematic sunlight",
+        save_path="/tmp/test_direct.png",
+    )
+    print("Done generating direct test.")
