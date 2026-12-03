@@ -293,13 +293,12 @@ def main():
                 generate_image_with_fallback(prompt2, img2_path)
 
             if mode == "videos":
-                # 4) Convert images to videos of half the audio duration each
+                # 4) Convert images to videos of half the audio duration each; fall back to images mode on failure
                 dur = audio_duration_seconds(audio_path)
                 half = max(dur / 2.0, 0.1)
                 print(f"Audio duration: {dur:.2f}s -> Each video ~{half:.2f}s")
+                segment_video_path = os.path.join(seg_dir, f"{seg_key}.mp4")
 
-                # Change CWD to seg_dir for video generation so files save inside the segment
-                os.chdir(seg_dir)
                 try:
                     print("Generating video 1 from image 1...")
                     vid1_name = generate_video_with_retries(
