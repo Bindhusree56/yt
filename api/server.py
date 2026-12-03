@@ -273,13 +273,10 @@ def run_pipeline(
                     build_segment_from_images(
                         [img1_path, img2_path], audio_path, segment_video_path
                     )
-                    vid2_path = os.path.join(seg_dir, vid2_name)
-                    vid2_path = adjust_video_to_duration(vid2_path, half)
-
-                # 5) Combine and attach audio
-                segment_video_path = os.path.join(seg_dir, f"{seg_key}.mp4")
-                combine_two_videos(vid1_path, vid2_path, audio_path, segment_video_path)
-                segment_output_paths.append(segment_video_path)
+                    segment_output_paths.append(segment_video_path)
+                    status.setdefault("warnings", []).append(
+                        f"{seg_key}: fell back to images mode ({vid_err})"
+                    )
             else:
                 # Images-only segment video with zoom
                 segment_video_path = os.path.join(seg_dir, f"{seg_key}.mp4")
@@ -304,7 +301,7 @@ def run_pipeline(
             output_path=subtitled_output,
             model_size=os.getenv("WHISPER_MODEL_SIZE", "base"),
             language=os.getenv("WHISPER_LANG", None) or None,
-            font=os.getenv("SUBTITLES_FONT", "Segoe UI"),
+            font=_SUBTITLE_FONT,  # platform-appropriate font
             fontsize=None,
             color="white",
             stroke_color="black",
