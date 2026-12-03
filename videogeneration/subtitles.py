@@ -2,20 +2,42 @@ import os
 import re
 import contextlib
 import shutil
+import sys
 from typing import List, Tuple, Optional
 
-MAGICK_EXE = r"C:\Program Files\ImageMagick-7.1.1-Q16-HDRI\magick.exe"
-if os.path.isfile(MAGICK_EXE):
-    os.environ["IMAGEMAGICK_BINARY"] = MAGICK_EXE
-elif shutil.which("magick"):
-    os.environ["IMAGEMAGICK_BINARY"] = "magick"
-else:
+# ---------------------------------------------------------------------------
+# ImageMagick detection – cross-platform, macOS-first
+# ---------------------------------------------------------------------------
+def _find_imagemagick() -> str:
+    """Return the ImageMagick binary path, respecting IMAGEMAGICK_BINARY env override."""
+    override = os.environ.get("IMAGEMAGICK_BINARY", "").strip()
+    if override and os.path.isfile(override):
+        return override
+
+    homebrew_arm = "/opt/homebrew/bin/magick"
+    if os.path.isfile(homebrew_arm):
+        return homebrew_arm
+
+    in_path = shutil.which("magick")
+    if in_path:
+        return in_path
+
+    win_path = r"C:\Program Files\ImageMagick-7.1.1-Q16-HDRI\magick.exe"
+    if os.path.isfile(win_path):
+        return win_path
+
     raise RuntimeError(
-        "ImageMagick not found. Install it or set IMAGEMAGICK_BINARY to magick.exe full path."
+        "ImageMagick not found. Install it with 'brew install imagemagick' (macOS) or "
+        "from https://imagemagick.org (Windows), then set IMAGEMAGICK_BINARY in your .env "
+        "if the binary is in a non-standard location."
     )
 
+
+MAGICK_EXE = _find_imagemagick()
+os.environ["IMAGEMAGICK_BINARY"] = MAGICK_EXE
+
 from moviepy.config import change_settings
-change_settings({"IMAGEMAGICK_BINARY": os.environ["IMAGEMAGICK_BINARY"]})
+change_settings({"IMAGEMAGICK_BINARY": MAGICK_EXE})
 
 from moviepy.editor import VideoFileClip, TextClip, CompositeVideoClip
 
