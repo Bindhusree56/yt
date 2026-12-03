@@ -133,7 +133,7 @@ def generate_scripts_for_session(session_id: str) -> Dict[str, Dict]:
     st = _read_status(session_dir)
     st.update({"state": "scripts_ready", "script_keys": list(valid_scripts.keys())})
     _write_status(session_dir, st)
-    return scripts
+    return valid_scripts  # return only valid scripts to frontend
 
 
 def run_pipeline(
@@ -218,8 +218,9 @@ def run_pipeline(
                     if not image_prompts:
                         out = generate_prompts_for_script(script_key, segment=seg_key)
                         image_prompts = out.get(seg_key, {})
-                except Exception:
+                except Exception as prompt_err:
                     # Fallback: use segment text if LLM prompt generation fails
+                    print(f"[server] prompt generation failed for {seg_key}: {prompt_err}")
                     image_prompts = {}
 
             prompt1 = image_prompts.get("image1", {}).get("prompt", seg_text)
