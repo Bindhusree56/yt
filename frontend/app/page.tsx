@@ -9,7 +9,7 @@ export default function HomePage() {
   const [sessionId, setSessionId] = useState<string | null>(null)
   const [scriptsRes, setScriptsRes] = useState<ScriptsResponse | null>(null)
   const [selectedKey, setSelectedKey] = useState<string>('')
-  const [voice, setVoice] = useState('en-IN-NeerjaNeural')
+  const [voice, setVoice] = useState('en-IN-NeerjaExpressiveNeural')
   const [mode, setMode] = useState<'videos' | 'images'>('videos')
   const [error, setError] = useState<string>('')
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1)
