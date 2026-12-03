@@ -1,13 +1,25 @@
-groq
-requests
-python-dotenv
+# ── Core API ──────────────────────────────────────────────────────────────────
+fastapi>=0.111.0,<1.0
+uvicorn[standard]>=0.29.0
+
+# ── LLM ───────────────────────────────────────────────────────────────────────
+groq>=0.11.0
+python-dotenv>=1.0.0
+
+# ── Image & video generation ──────────────────────────────────────────────────
+# gradio_client ships inside the gradio package; pin to the version already installed
+gradio-client>=1.3.0
+huggingface-hub>=0.23.0
+
+# ── TTS ────────────────────────────────────────────────────────────────────────
+edge-tts>=6.1.9
+
+# ── Video / audio processing ───────────────────────────────────────────────────
+# moviepy 1.0.3 uses ANTIALIAS which was removed in Pillow 10+; pin Pillow to 9.x
 moviepy==1.0.3
-gradio==5.39.0
-black
-edge-tts
-huggingface_hub
-# Pillow 10+ removed Image.ANTIALIAS; MoviePy 1.0.3 expects it.
-pillow==9.5.0
+Pillow==9.5.0
+
+# ── Whisper (local transcription for subtitles) ────────────────────────────────
 openai-whisper
 django
 djangorestframework
