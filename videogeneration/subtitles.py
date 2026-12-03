@@ -41,6 +41,34 @@ change_settings({"IMAGEMAGICK_BINARY": MAGICK_EXE})
 
 from moviepy.editor import VideoFileClip, TextClip, CompositeVideoClip
 
+# ---------------------------------------------------------------------------
+# Platform default font
+# Note: On macOS, Homebrew ImageMagick requires the full path to a .ttf file
+# because font name aliases are not installed by default.
+# ---------------------------------------------------------------------------
+def _find_default_font() -> str:
+    env_font = os.environ.get("SUBTITLES_FONT", "").strip()
+    if env_font:
+        return env_font
+
+    if sys.platform == "darwin":
+        candidates = [
+            "/System/Library/Fonts/Supplemental/Arial.ttf",
+            "/Library/Fonts/Arial.ttf",
+            "/System/Library/Fonts/Helvetica.ttc",
+        ]
+        for p in candidates:
+            if os.path.isfile(p):
+                return p
+        return "Arial"
+    elif sys.platform == "win32":
+        return "Segoe-UI"
+    else:
+        return "DejaVu-Sans"
+
+
+_DEFAULT_FONT = _find_default_font()
+
 
 def _parse_timestamp(ts: str) -> float:
     h, m, rest = ts.split(":")
@@ -57,7 +85,6 @@ def parse_srt(path: str) -> List[Tuple[float, float, str]]:
         lines = [ln.strip("\ufeff") for ln in b.splitlines() if ln.strip()]
         if len(lines) < 2:
             continue
-        # lines[0] may be index, ignore
         times = lines[1]
         m = re.match(r"(\d\d:\d\d:\d\d,\d\d\d)\s*--?>\s*(\d\d:\d\d:\d\d,\d\d\d)", times)
         if not m:
@@ -76,7 +103,7 @@ def _clamp_items_to_duration(items: List[Tuple[float, float, str]], max_duration
         s = max(0.0, min(start, max_duration - eps))
         e = max(0.0, min(end, max_duration - eps))
         if e <= s:
-            e = min(s + 0.1, max_duration - eps)  # minimal visible duration
+            e = min(s + 0.1, max_duration - eps)
         clamped.append((s, e, text))
     return clamped
 
@@ -99,6 +126,8 @@ def burn_subtitles_from_items(
         box_w = int(W * 0.9)
         if fontsize is None:
             fontsize = max(int(H * 0.06), 20)
+
+        effective_font = font or _DEFAULT_FONT
 
         # Clamp to prevent trying to render beyond video duration
         items = _clamp_items_to_duration(items, float(v.duration))
