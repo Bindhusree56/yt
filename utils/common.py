@@ -9,17 +9,7 @@ from contextlib import contextmanager
 
 @contextmanager
 def pushd(new_dir: str):
-    """Context manager for temporarily changing the current working directory.
-
-    Args:
-        new_dir: Directory to change to (will be created if it doesn't exist)
-
-    Example:
-        with pushd("/tmp/test"):
-            # Do work in /tmp/test
-            pass
-        # Back to original directory
-    """
+    """Context manager for temporarily changing the current working directory."""
     old = os.getcwd()
     os.makedirs(new_dir, exist_ok=True)
     os.chdir(new_dir)
@@ -30,20 +20,13 @@ def pushd(new_dir: str):
 
 
 def run_tts(text: str, voice: str, out_path: str) -> None:
-    """Generate audio from text using Edge TTS (synchronous wrapper).
-
-    Args:
-        text: Text to convert to speech
-        voice: Voice name (e.g., "en-US-AriaNeural")
-        out_path: Path where the audio file will be saved
-    """
+    """Generate audio from text using Edge TTS (synchronous wrapper)."""
     from voicegeneration.voice_gen import generate_audio as tts_generate_audio
-
     asyncio.run(tts_generate_audio(text=text, voice=voice, output_file=out_path))
 
 
 def generate_image_with_fallback(prompt: str, save_path: str) -> None:
-    """Generate an image from a prompt with fallback to local generator on HF inference failure.
+    """Generate an image with automatic two-tier fallback.
 
     Tries HF inference first (quota-based), falls back to Gradio Space on error.
 
