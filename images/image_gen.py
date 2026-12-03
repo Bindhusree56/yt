@@ -64,16 +64,17 @@ def generate_image_from_prompt(
     prompt: str,
     seed: int = 0,
     randomize_seed: bool = True,
-    aspect_ratio: str = "1:1",
-    guidance_scale: float = 1.0,
-    num_inference_steps: int = 5,
-    prompt_enhance: bool = True,
     save_path: str = "generated_image.png",
-    space_name: str = "multimodalart/Qwen-Image-Fast",
-    api_name: str = "/infer"
+    space_name: str = None,
+    max_retries: int = 2,
+    retry_wait: float = 3.0,
+    **_kwargs,
 ) -> int:
     """
-    Calls the remote Gradio image generation API and saves the resulting image.
+    Generate an image using FLUX.1-schnell or SDXL-Lightning.
+    Gracefully handles ZeroGPU quota limits by retrying anonymously if needed.
+    """
+    from PIL import Image
 
     Args:
         prompt: Text prompt for image generation.
