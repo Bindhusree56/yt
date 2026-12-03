@@ -1,16 +1,15 @@
+"""
+HF image generation via hysts/SDXL Space.
+Used as the primary path in generate_image_with_fallback (utils/common.py).
+
+The HF Inference API (api-inference.huggingface.co) requires paid credits
+for image generation on this account, so we use the free SDXL Space instead.
+"""
+
 import os
-from functools import lru_cache
 from dotenv import load_dotenv
-from huggingface_hub import InferenceClient
 
 load_dotenv()
-
-@lru_cache(maxsize=1)
-def _get_client() -> InferenceClient:
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        raise EnvironmentError("HF_TOKEN is not set or inference client failed to initialize.")
-    return InferenceClient(provider="fal-ai", api_key=token)
 
 
 def generate_and_save_image(prompt: str, save_path: str) -> str:
