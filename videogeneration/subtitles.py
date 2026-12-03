@@ -237,12 +237,10 @@ def auto_subtitle_with_whisper(
     )
 
 if __name__ == "__main__":
-    # Example run
     auto_subtitle_with_whisper(
         "input.mp4",
         "input_subtitled.mp4",
         model_size="base",
         language="en",
-        font="Segoe UI",
         fontsize=48,
     )
