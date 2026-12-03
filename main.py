@@ -338,17 +338,8 @@ def main():
                     build_segment_from_images(
                         [img1_path, img2_path], audio_path, segment_video_path
                     )
-                    vid2_path = os.path.join(seg_dir, vid2_name)
-                    vid2_path = adjust_video_to_duration(vid2_path, half)
-                finally:
-                    os.chdir(session_dir)
-
-                # 5) Combine the two videos and attach the segment audio
-                segment_video_path = os.path.join(seg_dir, f"{seg_key}.mp4")
-                print("Combining videos and attaching audio for segment...")
-                combine_two_videos(vid1_path, vid2_path, audio_path, segment_video_path)
-                segment_output_paths.append(segment_video_path)
-                print(f"Completed {seg_key}: {segment_video_path}")
+                    segment_output_paths.append(segment_video_path)
+                    print(f"Completed {seg_key} (images fallback): {segment_video_path}")
             else:
                 # Images-only: build a segment video from two images with zoom, synced to audio
                 segment_video_path = os.path.join(seg_dir, f"{seg_key}.mp4")
@@ -376,7 +367,7 @@ def main():
             output_path=subtitled_output,
             model_size=os.getenv("WHISPER_MODEL_SIZE", "base"),
             language=os.getenv("WHISPER_LANG", None) or None,
-            font=os.getenv("SUBTITLES_FONT", "Segoe UI"),
+            font=os.getenv("SUBTITLES_FONT", "DejaVu-Sans" if __import__("sys").platform != "win32" else "Segoe-UI"),
             fontsize=None,
             color="white",
             stroke_color="black",
