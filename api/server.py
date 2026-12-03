@@ -237,25 +237,41 @@ def run_pipeline(
                 generate_image_with_fallback(prompt2, img2_path)
 
             if mode == "videos":
-                # 4) Convert to videos of half the audio duration each
+                # 4) Convert to videos of half the audio duration each; fall back to images mode if Space fails
                 dur = audio_duration_seconds(audio_path)
                 half = max(dur / 2.0, 0.1)
+                segment_video_path = os.path.join(seg_dir, f"{seg_key}.mp4")
 
-                with pushd(seg_dir):
-                    vid1_name = generate_video_with_retries(
-                        image_path=os.path.basename(img1_path),
-                        prompt=prompt1,
-                        duration_seconds=half,
-                        label="video 1",
+                try:
+                    with pushd(seg_dir):
+                        vid1_name = generate_video_with_retries(
+                            image_path=os.path.basename(img1_path),
+                            prompt=prompt1,
+                            duration_seconds=half,
+                            label="video 1",
+                        )
+                        vid1_path = os.path.join(seg_dir, vid1_name)
+                        vid1_path = adjust_video_to_duration(vid1_path, half)
+
+                        vid2_name = generate_video_with_retries(
+                            image_path=os.path.basename(img2_path),
+                            prompt=prompt2,
+                            duration_seconds=half,
+                            label="video 2",
+                        )
+                        vid2_path = os.path.join(seg_dir, vid2_name)
+                        vid2_path = adjust_video_to_duration(vid2_path, half)
+
+                    # 5) Combine and attach audio
+                    combine_two_videos(vid1_path, vid2_path, audio_path, segment_video_path)
+                    segment_output_paths.append(segment_video_path)
+                except Exception as vid_err:
+                    print(
+                        f"[server] Video generation failed for {seg_key} ({vid_err}); "
+                        "falling back to images mode (zoom slideshow)."
                     )
-                    vid1_path = os.path.join(seg_dir, vid1_name)
-                    vid1_path = adjust_video_to_duration(vid1_path, half)
-
-                    vid2_name = generate_video_with_retries(
-                        image_path=os.path.basename(img2_path),
-                        prompt=prompt2,
-                        duration_seconds=half,
-                        label="video 2",
+                    build_segment_from_images(
+                        [img1_path, img2_path], audio_path, segment_video_path
                     )
                     vid2_path = os.path.join(seg_dir, vid2_name)
                     vid2_path = adjust_video_to_duration(vid2_path, half)
