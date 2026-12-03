@@ -174,7 +174,7 @@ export default function HomePage() {
                   ))}
                 </select>
               ) : (
-                <input value={voice} onChange={e => setVoice(e.target.value)} placeholder="en-IN-NeerjaNeural" />
+                <input value={voice} onChange={e => setVoice(e.target.value)} placeholder="en-IN-NeerjaExpressiveNeural" />
               )}
             </div>
             <div>
