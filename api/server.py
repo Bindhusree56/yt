@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import sys
 import shutil
@@ -41,7 +42,7 @@ app = FastAPI(title="Minor Project Video Generator API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -171,6 +172,8 @@ def run_pipeline(
             "mode": mode,
             "selected_script": script_key,
             "progress": {"total_segments": len(seg_keys), "completed": 0},
+            "error": None,
+            "warnings": [],
         }
     )
     _write_status(session_dir, status)
@@ -223,18 +226,14 @@ def run_pipeline(
                     print(f"[server] prompt generation failed for {seg_key}: {prompt_err}")
                     image_prompts = {}
 
-            prompt1 = image_prompts.get("image1", {}).get("prompt", seg_text)
-            prompt2 = image_prompts.get("image2", {}).get("prompt", seg_text)
+            prompt1 = (image_prompts.get("image1") or {}).get("prompt") or seg_text
+            prompt2 = (image_prompts.get("image2") or {}).get("prompt") or seg_text
 
             # 3) Images
             img1_path = os.path.join(seg_dir, "image1.png")
             img2_path = os.path.join(seg_dir, "image2.png")
-            if mode == "videos":
-                generate_image_from_prompt(prompt=prompt1, save_path=img1_path)
-                generate_image_from_prompt(prompt=prompt2, save_path=img2_path)
-            else:
-                generate_image_with_fallback(prompt1, img1_path)
-                generate_image_with_fallback(prompt2, img2_path)
+            generate_image_from_prompt(prompt=prompt1, save_path=img1_path)
+            generate_image_from_prompt(prompt=prompt2, save_path=img2_path)
 
             if mode == "videos":
                 # 4) Convert to videos of half the audio duration each; fall back to images mode if Space fails
@@ -332,8 +331,6 @@ def run_pipeline(
 @app.get("/api/health", summary="Health check: verify keys and tool availability")
 def api_health():
     """Returns the status of environment keys and external tools."""
-    import subprocess
-
     checks: Dict[str, object] = {}
 
     # 1. GROQ_API_KEY
@@ -384,7 +381,11 @@ def api_health():
     checks["subtitle_font"] = _SUBTITLE_FONT
 
     # Overall status
-    missing = [k for k, v in checks.items() if isinstance(v, str) and "MISSING" in v or isinstance(v, str) and "NOT FOUND" in v]
+    missing = [
+        k for k, v in checks.items()
+        if (isinstance(v, str) and ("MISSING" in v or "NOT FOUND" in v))
+        or (k == "groq_api_key_works" and v is False)
+    ]
     checks["status"] = "ok" if not missing else f"degraded – fix: {missing}"
 
     status_code = 200 if not missing else 207
@@ -413,6 +414,8 @@ def api_generate_scripts(payload: Dict[str, str]):
         session_id = create_session(idea)
     try:
         scripts = generate_scripts_for_session(session_id)
+    except FileNotFoundError as e:
+        raise HTTPException(status_code=404, detail=str(e))
     except RuntimeError as e:
         # Surface LLM failure clearly to the frontend instead of a 500 with traceback
         raise HTTPException(status_code=503, detail=str(e))
@@ -420,8 +423,8 @@ def api_generate_scripts(payload: Dict[str, str]):
     ordered_keys = sorted(
         [k for k, v in scripts.items() if isinstance(v, dict)],
         key=lambda s: (
-            int(__import__("re").findall(r"\d+", s)[0])
-            if __import__("re").findall(r"\d+", s)
+            int(re.findall(r"\d+", s)[0])
+            if re.findall(r"\d+", s)
             else 0
         ),
     )
@@ -434,11 +437,28 @@ def api_generate_scripts(payload: Dict[str, str]):
 def api_run_session(
     session_id: str, payload: Dict[str, str], background: BackgroundTasks
 ):
+    session_dir = os.path.join(SESSIONS_ROOT, session_id)
+    if not os.path.isdir(session_dir):
+        raise HTTPException(status_code=404, detail="Session not found")
+
     script_key = (payload or {}).get("script_key", "").strip()
     if not script_key:
         raise HTTPException(status_code=400, detail="'script_key' is required")
+
+    scripts_path = os.path.join(session_dir, "scripts.json")
+    if not os.path.exists(scripts_path):
+        raise HTTPException(
+            status_code=400, detail="Scripts not generated for this session yet."
+        )
+    with open(scripts_path, "r", encoding="utf-8") as f:
+        scripts = json.load(f)
+    if script_key not in scripts or not isinstance(scripts[script_key], dict):
+        raise HTTPException(status_code=400, detail=f"Invalid script_key: {script_key}")
+
     voice = (payload or {}).get("voice")
     mode = (payload or {}).get("mode", "videos")
+    if mode not in {"videos", "images"}:
+        mode = "videos"
 
     # Schedule background job
     background.add_task(
@@ -449,11 +469,18 @@ def api_run_session(
         mode=mode,
     )
 
-    st = _read_status(os.path.join(SESSIONS_ROOT, session_id))
+    st = _read_status(session_dir)
     st.update(
-        {"state": "queued", "selected_script": script_key, "voice": voice, "mode": mode}
+        {
+            "state": "queued",
+            "selected_script": script_key,
+            "voice": voice,
+            "mode": mode,
+            "error": None,
+            "warnings": [],
+        }
     )
-    _write_status(os.path.join(SESSIONS_ROOT, session_id), st)
+    _write_status(session_dir, st)
 
     return {
         "session_id": session_id,
@@ -570,8 +597,9 @@ def api_get_artifact(session_id: str, relpath: str):
         raise HTTPException(status_code=404, detail="Session not found")
 
     # Normalize and prevent path traversal: relpath is relative to session_dir
-    requested = os.path.normpath(os.path.join(session_dir, relpath))
-    if not requested.startswith(os.path.abspath(session_dir)):
+    abs_session = os.path.abspath(session_dir)
+    requested = os.path.abspath(os.path.join(abs_session, relpath))
+    if os.path.commonpath([abs_session, requested]) != abs_session:
         raise HTTPException(status_code=400, detail="Invalid path")
     if not os.path.exists(requested) or not os.path.isfile(requested):
         raise HTTPException(status_code=404, detail="File not found")

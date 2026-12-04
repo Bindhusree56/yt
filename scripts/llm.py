@@ -63,7 +63,7 @@ def get_llm_response(user_query: str) -> Optional[dict]:
         "4. The script must have a clear beginning and a proper conclusion.\n"
         "5. Do NOT set a script value to the string \"ERROR\"; if you cannot satisfy a "
         "requirement, do your best and keep it as a valid dict.\n"
-        "6. If the user requests Hindi, write in Hindi (Devanagari script) with humorous phrasing.\n"
+        "6. Always write in the SAME language as the user's idea (default to English unless the user explicitly asks for Hindi or another language). If Hindi is explicitly requested, write in Hindi (Devanagari script) with humorous phrasing.\n"
         "Output ONLY the JSON object, no markdown, no extra text."
     )
 

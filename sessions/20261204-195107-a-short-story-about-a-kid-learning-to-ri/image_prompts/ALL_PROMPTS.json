@@ -1,0 +1,28 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "low angle view of a small child gripping a vivid red bicycle, sunrise light casting long shadows, dewy pavement glistening, anticipation evident in wide eyes, camera close-up side profile, focus on hands and bike frame, gentle morning breeze rustling nearby leaves, soft pastel sky behind, cinematic depth of field highlighting excitement, subtle lens flare adding warmth."
+            },
+            "image2": {
+                "prompt": "high angle aerial shot of the same child perched on bright red bike at the edge of quiet street, early dawn haze, pedals mid‑spin, wind tousling hair, camera looking down to capture tiny figure against pastel houses, mood hopeful and adventurous, soft golden glow spilling from sunrise, distant trees framing scene, cinematic composition emphasizing bravery."
+            }
+        },
+        "segment2": {
+            "image1": {
+                "prompt": "low angle view of a caring father tightening a bright helmet on a small child beside a vivid red bike, morning sun casting soft golden light, focus on his hands and the helmet strap, blurred quiet street in the background, cinematic warm tone emphasizing safety and anticipation"
+            },
+            "image2": {
+                "prompt": "eye‑level side profile of the father leaning forward whispering encouragement as he secures the helmet on the child, sunrise halo behind them, gentle breeze lifting hair, shallow depth of field highlighting the helmet’s shine and the tender moment, mood intimate and hopeful"
+            }
+        },
+        "segment3": {
+            "image1": {
+                "prompt": "low angle side view of a tiny girl wobbling on the pavement as her bright red bike pedals spin in a blur, fear and excitement reflected in wide eyes, early morning light casting soft shadows, quiet street stretching behind, cinematic depth of field emphasizing motion, gentle breeze rustling nearby leaves, sunrise halo glowing behind houses, subtle lens flare adding warmth"
+            },
+            "image2": {
+                "prompt": "eye level frontal composition of the wobbling child on her red bike, pedals a vivid streak, her face showing a mix of fear and thrill, morning sun halo framing her silhouette, pavement glistening with dew, background of pastel houses blurred, dynamic motion blur conveying instability, hopeful mood rising, soft wind tousling her hair, subtle dust particles caught in light, cinematic atmosphere enhancing the emotional tension"
+            }
+        }
+    }
+}

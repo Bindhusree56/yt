@@ -1,0 +1,52 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "A soft morning glow streams through sheer curtains, bathing a small human in golden light as he stands beside a gleaming red bicycle, his eyes wide with trembling excitement, the bike's chrome reflecting the sunrise, captured from a low angle that emphasizes the towering bike and the child's awestruck posture"
+            },
+            "image2": {
+                "prompt": "From an intimate over‑the‑shoulder perspective, a weathered pair of hands kneel beside the same vivid red bicycle, gently adjusting the seat while the child's small feet hover near the pedals, the scene bathed in warm sunlight, conveying quiet anticipation and the subtle tension of an upcoming adventure"
+            }
+        },
+        "segment2": {
+            "image1": {
+                "prompt": "A gentle side‑profile shot captures a caring father kneeling beside a bright red bicycle, his strong hands adjusting the seat while a young boy watches, soft morning light spilling through curtains, the scene exuding quiet anticipation and paternal warmth"
+            },
+            "image2": {
+                "prompt": "From a low, dramatic angle looking up, the father’s muscular silhouette leans over the bike, tightening the seat as the boy’s curious eyes follow, sunbeams filtering through the window create a halo effect, emphasizing the tender moment before the adventure begins"
+            }
+        },
+        "segment3": {
+            "image1": {
+                "prompt": "A low-angle side view captures a small human wobbling on a bright red bicycle, pedals a blur, legs trembling like leaves in a storm, father’s steady hand gripping the seat from behind, morning light streaming through curtains, emphasizing motion and tension"
+            },
+            "image2": {
+                "prompt": "An overhead wide shot shows the same red bike from above, wheels spinning fast, the human’s legs shaking wildly, father’s hand just releasing the back, soft sunlight diffusing across the scene, conveying a hopeful release into balance"
+            }
+        },
+        "segment4": {
+            "image1": {
+                "prompt": "A low-angle side view captures a caring father’s strong hands gripping the back of a bright red bicycle as a young boy clings for balance, his legs trembling, morning sunlight streaming through curtains and highlighting the motion of the bike’s wheels, the wooden floor glints, dust motes dance, and the father's reassuring whisper seems audible."
+            },
+            "image2": {
+                "prompt": "An intimate over‑the‑shoulder close‑up frames the father's steady hands steadying the bike’s rear while the boy’s face shows focused determination, soft morning light washes the scene, a gentle breeze rustles the curtains, and the world beyond blurs into a hopeful horizon, the red frame of the bicycle glints like a promise, and faint shadows play across the floor, echoing the rhythm of impending adventure."
+            }
+        },
+        "segment5": {
+            "image1": {
+                "prompt": "A low-angle side shot follows the human on the red bicycle as confidence lifts him, wheels spinning forward, sunlight streaming through the window, the bike gliding free across the polished floor, motion blur emphasizing speed and triumph, with dust motes dancing, shadows lengthening, and a warm golden hue bathing the scene, capturing the moment of pure freedom."
+            },
+            "image2": {
+                "prompt": "A front‑facing cinematic frame captures the human pedaling the red bike head‑on, confidence radiating, the bike soaring forward, sunlight flaring behind, a blur of garden beyond, the floor reflecting the bright wheels, while a subtle smile hints at triumph and the world whirring around, with soft lens flare accentuating the joyous momentum and pastel clouds drifting in the distant sky."
+            }
+        },
+        "segment6": {
+            "image1": {
+                "prompt": "A low‑angle side view captures a small human on a bright red bicycle racing forward alone, sunlight streaming through the window, motion blur emphasizing wheels spinning, the world a swirling vortex of pastel colors as triumph radiates from the rider’s posture"
+            },
+            "image2": {
+                "prompt": "An overhead wide shot looks down on the lone rider from behind, the red bike a streak against a sun‑drenched floor, the surrounding room a blur of motion, vibrant light flares highlighting the joyous momentum as the world whirls around the triumphant cyclist"
+            }
+        }
+    }
+}

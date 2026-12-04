@@ -1,0 +1,40 @@
+{
+  "session_id": "20261204-200202-a-short-story-about-a-kid-learning-to-ri",
+  "idea": "A short story about a kid learning to ride a bicycle with help from dad",
+  "state": "completed",
+  "progress": {
+    "total_segments": 6,
+    "completed": 6
+  },
+  "artifacts": {
+    "final": "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/final_output.mp4",
+    "subtitled": "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/final_output_subtitled.mp4",
+    "segments": [
+      "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/segments/segment1/segment1.mp4",
+      "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/segments/segment2/segment2.mp4",
+      "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/segments/segment3/segment3.mp4",
+      "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/segments/segment4/segment4.mp4",
+      "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/segments/segment5/segment5.mp4",
+      "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261204-200202-a-short-story-about-a-kid-learning-to-ri/segments/segment6/segment6.mp4"
+    ]
+  },
+  "error": null,
+  "script_keys": [
+    "script1",
+    "script2",
+    "script3",
+    "script4"
+  ],
+  "selected_script": "script1",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "mode": "videos",
+  "warnings": [
+    "segment1: fell back to images mode (video 1 generation failed after 2 attempts: [image_to_video] Video generation failed across Spaces ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'linoyts/wan2-2-i2v-rCM']. Last error: You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU)",
+    "segment2: fell back to images mode (video 1 generation failed after 2 attempts: [image_to_video] Video generation failed across Spaces ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'linoyts/wan2-2-i2v-rCM']. Last error: You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU)",
+    "segment3: fell back to images mode (video 1 generation failed after 2 attempts: [image_to_video] Video generation failed across Spaces ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'linoyts/wan2-2-i2v-rCM']. Last error: You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU)",
+    "segment4: fell back to images mode (video 1 generation failed after 2 attempts: [image_to_video] Video generation failed across Spaces ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'linoyts/wan2-2-i2v-rCM']. Last error: You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU)",
+    "segment5: fell back to images mode (video 1 generation failed after 2 attempts: [image_to_video] Video generation failed across Spaces ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'linoyts/wan2-2-i2v-rCM']. Last error: You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU)",
+    "segment6: fell back to images mode (video 1 generation failed after 2 attempts: [image_to_video] Video generation failed across Spaces ['zerogpu-aoti/wan2-2-fp8da-aoti-faster', 'linoyts/wan2-2-i2v-rCM']. Last error: You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU)"
+  ],
+  "current_segment": "segment6"
+}
