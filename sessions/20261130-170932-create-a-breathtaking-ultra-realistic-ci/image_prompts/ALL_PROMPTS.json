@@ -1,0 +1,12 @@
+{
+    "script3": {
+        "segment1": {
+            "image1": {
+                "prompt": "Wide shot low angle looking up at temple arches, golden sunrise flooding, focus on Ganesha statue with compassionate face and jeweled crown, light glinting, slight lens flare, motion of sunrise rays sweeping across stone columns casting warm halos on devotees in background, the ambient hum of drums faintly echoing, and a gentle breeze stirring the incense smoke"
+            },
+            "image2": {
+                "prompt": "Close-up high angle from above, sunrise silhouette, focus on Ganesha's crown sparkling, camera pans slowly down the arch, capturing rays dancing, motion of light reflecting on jeweled ornaments, mood reverent, subtle dust particles floating, while distant chants rise like a tide, and the warm glow bathes the ancient stone, emphasizing timeless devotion, creating an ethereal bridge between past and present"
+            }
+        }
+    }
+}

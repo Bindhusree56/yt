@@ -1,0 +1,21 @@
+{
+  "session_id": "20261129-223545-create-a-breathtaking-ultra-realistic-ci",
+  "idea": "Create a breathtaking, ultra-realistic cinematic video of a grand Lord Ganesha celebration (Ganesh Utsav) in India.\n\nA magnificent, enormous and beautifully decorated idol of Lord Ganesha sits majestically on a golden throne, adorned with fresh red and yellow flowers, beautiful garlands, sparkling gold ornaments and a radiant crown. The atmosphere is filled with divine golden light.\n\nThousands of devotees gather around Lord Ganesha, celebrating with immense devotion, happiness and excitement. Men, women, children and elderly people dressed in beautiful traditional Indian clothing join their hands in prayer, chant \"Ganpati Bappa Morya!\", dance joyfully and shower colorful flower petals towards the idol.\n\nPriests perform a grand Maha Aarti with large glowing brass lamps, creating a magical atmosphere. The entire celebration area is decorated with traditional diyas, colorful lights, marigold flowers and beautiful festive decorations.\n\nShow people dancing to traditional Indian devotional music, playing dhol drums, ringing temple bells and celebrating together. Flower petals gently rain down from above as the camera slowly moves through the massive crowd towards the divine idol of Lord Ganesha.\n\nInclude breathtaking cinematic wide-angle shots, slow-motion flower showers, close-up shots of devotees praying, glowing oil lamps, incense smoke and the peaceful, compassionate face of Lord Ganesha.\n\nThe final scene shows the entire crowd raising their hands and chanting \"GANPATI BAPPA MORYA! MANGAL MURTI MORYA!\" while thousands of diyas illuminate the surroundings.\n\nVisual style: Ultra-realistic, divine, grand Indian cultural celebration, cinematic lighting, rich vibrant colors, 4K resolution, highly detailed decorations, realistic human movements, smooth camera movements, emotionally uplifting devotional atmosphere.\n\nAspect ratio: 16:9\nDuration: 20–30 seconds\nAudio: Powerful traditional Indian devotional music, dhol beats, temple bells and crowd chanting \"Ganpati Bappa Morya!\"",
+  "state": "failed",
+  "progress": {
+    "total_segments": 10,
+    "completed": 0
+  },
+  "artifacts": {},
+  "error": "RuntimeError",
+  "script_keys": [
+    "script1",
+    "script2",
+    "script3",
+    "script4"
+  ],
+  "selected_script": "script1",
+  "voice": "en-IN-NeerjaNeural",
+  "mode": "videos",
+  "current_segment": "segment1"
+}

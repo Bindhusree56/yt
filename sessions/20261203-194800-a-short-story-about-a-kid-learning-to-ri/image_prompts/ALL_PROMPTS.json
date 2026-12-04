@@ -1,0 +1,12 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "A low-angle cinematic shot captures a curious young boy gazing at a weathered rusty bicycle under golden morning light, his eyes reflecting imagined wind rushing past his ears, the bike’s chipped paint glinting, dust motes dancing in the air, while the quiet park backdrop hints at adventure awaiting, soft shadows stretch across the cracked pavement, and distant trees sway gently."
+            },
+            "image2": {
+                "prompt": "A dynamic side-closeup captures the boy’s small hands gripping the bike’s handlebars tightly as his father’s steady palm supports the seat, motion blur emphasizing the wobble, sunlight flares on the rusted frame, his determined face half‑turned toward the path, with park foliage rushing by, conveying tension turning into hopeful excitement, the scene is framed with a shallow depth of field, highlighting the emotional connection."
+            }
+        }
+    }
+}

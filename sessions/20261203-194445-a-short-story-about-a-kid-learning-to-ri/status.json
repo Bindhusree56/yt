@@ -1,0 +1,21 @@
+{
+  "session_id": "20261203-194445-a-short-story-about-a-kid-learning-to-ri",
+  "idea": "A short story about a kid learning to ride a bicycle with help from dad",
+  "state": "failed",
+  "progress": {
+    "total_segments": 6,
+    "completed": 0
+  },
+  "artifacts": {},
+  "error": "The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md",
+  "script_keys": [
+    "script1",
+    "script2",
+    "script3",
+    "script4"
+  ],
+  "selected_script": "script1",
+  "voice": "en-IN-NeerjaNeural",
+  "mode": "videos",
+  "current_segment": "segment1"
+}

@@ -1,0 +1,12 @@
+{
+    "script2": {
+        "segment1": {
+            "image1": {
+                "prompt": "A sweeping wide‑angle lens captures the grand temple hall bathed in the golden glow of countless flickering diyas, their tiny flames dancing like fireflies as gentle breezes stir the incense‑laden air, emphasizing the vast, reverent space, ornate pillars adorned with intricate carvings rise toward a vaulted ceiling, while shadows play across marble floors, creating a luminous tapestry of devotion."
+            },
+            "image2": {
+                "prompt": "A low‑angle dolly shot glides past rows of glowing diyas, their amber light spilling onto the faces of swaying devotees, whose clasped hands and closed eyes convey deep prayer as gentle smoke curls upward, framing the sacred ambience with intimate reverence, in the background towering columns etched with mythic motifs loom, their shadows dancing in rhythm with the flickering flames, enhancing the cinematic depth."
+            }
+        }
+    }
+}

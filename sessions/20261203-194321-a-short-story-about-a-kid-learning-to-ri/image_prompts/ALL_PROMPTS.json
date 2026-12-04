@@ -1,0 +1,12 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "A low-angle sunrise shot captures a small boy in a bright red bicycle perched beside a lush garden, the morning light glinting off the chrome wheels as he gazes eagerly at the bike, cinematic depth of field emphasizing the vivid colors and anticipation"
+            },
+            "image2": {
+                "prompt": "A wide, eye-level view shows the same boy from behind, hands gripping the handlebars of the red bicycle, the garden bathed in golden morning glow, with a gentle breeze rustling leaves and the bike's spokes sparkling, conveying a sense of hopeful adventure"
+            }
+        }
+    }
+}

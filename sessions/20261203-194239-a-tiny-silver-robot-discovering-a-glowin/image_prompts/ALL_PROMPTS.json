@@ -1,0 +1,12 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "Low-angle cinematic view follows the tiny silver robot as it trudges forward through fresh, soft snow across a silent white meadow, its articulated metal limbs kicking up delicate powder while sunrise glints off its chassis, endless frosted fields stretching behind, pale clouds hovering above and distant pine silhouettes trembling in a faint wind, conveying stark isolation and quiet resolve."
+            },
+            "image2": {
+                "prompt": "Bird’s-eye shot reveals the tiny silver robot carving a winding path through the pristine snow of a silent white meadow, its tiny tracks spiraling outward as the soft daylight casts long shadows, a distant mountain ridge glows faintly, and a gentle breeze lifts faint snowflakes, evoking a sense of fragile perseverance, the horizon blushes with pastel hues and a lone raven circles overhead, heightening the delicate tension."
+            }
+        }
+    }
+}

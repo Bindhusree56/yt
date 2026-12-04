@@ -1,0 +1,12 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "A low-angle shot from the throne base looks up at the towering golden Ganesha idol rising amid a cascade of vibrant red and yellow marigold flowers, its trunk gently turning as devotees sway below, illuminated by radiant golden light, the camera glides slowly, capturing shimmering reflections on brass ornaments and the reverent faces of thousands bathed in warm glow."
+            },
+            "image2": {
+                "prompt": "A wide aerial view from above the temple courtyard reveals the golden throne and the majestic Ganesha idol surrounded by a sea of red and yellow flowers, while swirling incense smoke rises, and the crowd below moves in rhythmic dance, the camera panning slowly to emphasize the festive, luminous atmosphere, golden lanterns flicker on the edges, casting soft halos that blend with the sunrise hues of the sky."
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "session_id": "20261203-194239-a-tiny-silver-robot-discovering-a-glowin",
+  "idea": "A tiny silver robot discovering a glowing blue flower in soft snow",
+  "state": "completed",
+  "progress": {
+    "total_segments": 1,
+    "completed": 1
+  },
+  "artifacts": {
+    "final": "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261203-194239-a-tiny-silver-robot-discovering-a-glowin/final_output.mp4",
+    "subtitled": "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261203-194239-a-tiny-silver-robot-discovering-a-glowin/final_output_subtitled.mp4",
+    "segments": [
+      "/Users/bindhusree/yt/AI-Story-Video-Generator/sessions/20261203-194239-a-tiny-silver-robot-discovering-a-glowin/segments/segment1/segment1.mp4"
+    ]
+  },
+  "error": null,
+  "script_keys": [
+    "script1",
+    "script2",
+    "script3",
+    "script4"
+  ],
+  "voice": "en-US-AriaNeural",
+  "mode": "videos",
+  "selected_script": "script1",
+  "current_segment": "segment1"
+}

@@ -1,0 +1,21 @@
+{
+  "session_id": "20261130-172307-a-tiny-robot-finds-a-glowing-blue-flower",
+  "idea": "A tiny robot finds a glowing blue flower in the snow",
+  "state": "failed",
+  "progress": {
+    "total_segments": 2,
+    "completed": 1
+  },
+  "artifacts": {},
+  "error": "[image_gen] Both primary (black-forest-labs/FLUX.1-schnell) and fallback (AP123/SDXL-Lightning) failed. Last error: 'You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU'",
+  "script_keys": [
+    "script1",
+    "script2",
+    "script3",
+    "script4"
+  ],
+  "voice": "en-US-AriaNeural",
+  "mode": "images",
+  "selected_script": "script1",
+  "current_segment": "segment2"
+}

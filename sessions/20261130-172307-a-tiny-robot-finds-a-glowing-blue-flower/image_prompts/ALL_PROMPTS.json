@@ -1,0 +1,20 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "A low-angle tracking shot follows the diminutive chrome robot as it trudges through a frozen valley, its tiny servos humming, breath misting in the pale dawn light while distant icy peaks loom ominously behind, the wind whispers over cracked frost, scattering glittering snowflakes that catch the sunrise, emphasizing its solitary quest for warmth and against the silent expanse."
+            },
+            "image2": {
+                "prompt": "An overhead drone view captures the tiny robot leaving delicate footprints in the powdery snow as it hobbles forward, snowflakes swirling around its chrome limbs, the cold horizon stretching endlessly under a bruised twilight sky, evoking melancholy hope while distant aurora ribbons pulse faintly, casting ethereal greens that reflect off its metal chassis, suggesting an unseen source of heat."
+            }
+        },
+        "segment2": {
+            "image1": {
+                "prompt": "A low-angle tracking shot follows the tiny chrome robot as it lumbers forward through the frozen valley, snowflakes spiraling around its gleaming limbs, breath fogging the air, distant icy peaks looming under a pale dawn sky, emphasizing its solitary quest for warmth while a thin veil of wind whispers across the powdery surface, casting delicate shadows on the cracked frost."
+            },
+            "image2": {
+                "prompt": "An overhead drone perspective captures the diminutive robot trudging across the snow‑covered expanse, its chrome limbs glinting as a vortex of snowflakes swirls overhead, the horizon stretching into a bruised twilight, distant aurora ribbons flickering faintly, conveying a melancholic hope as the machine seeks hidden heat, soft amber light glows from a far canyon, reflecting on the icy ground and hinting at salvation."
+            }
+        }
+    }
+}

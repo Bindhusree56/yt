@@ -1,0 +1,12 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "A low-angle close-up shot captures a curious female owl perched on a cracked stone slab at twilight, her amber eyes glittering as she tilts her head, soft violet sky fading behind the ancient ruins, the distant silhouettes of marble columns loom, gentle breeze rustles the owl's feathers, and faint fireflies dance in the dimming light."
+            },
+            "image2": {
+                "prompt": "A wide aerial view from above the ruins shows the tiny owl gliding down onto the cracked stone, its wings spread in graceful motion, twilight casting long shadows while silver starlight washes the scene in ethereal glow, below, ancient glyphs shimmer faintly on the walls, and a soft wind carries the distant echo of forgotten legends."
+            }
+        }
+    }
+}

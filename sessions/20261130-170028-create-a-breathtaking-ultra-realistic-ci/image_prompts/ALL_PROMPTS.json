@@ -1,0 +1,12 @@
+{
+    "script3": {
+        "segment1": {
+            "image1": {
+                "prompt": "A low crane shot looks up at a circle of priests raising flaming incense, thick fragrant smoke spiraling upward like luminous ribbons as the golden Maha Aarti begins, their robes fluttering in the warm night breeze, soft amber light from distant oil lamps glints on their faces, while shadows dance on the marble steps and the scent of jasmine mingles with the incense"
+            },
+            "image2": {
+                "prompt": "A sweeping aerial view captures the Maha Aarti from above, priests forming a radiant mandala as they lift flaming incense, swirling fragrant smoke billowing like a celestial cloud over the glowing river of oil lamps surrounding the massive statue, the camera tilts down, revealing devotees below illuminated by flickering light, their silhouettes moving in reverent rhythm as gentle wind lifts petals into the incense haze"
+            }
+        }
+    }
+}

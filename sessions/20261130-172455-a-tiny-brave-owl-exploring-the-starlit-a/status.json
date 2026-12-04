@@ -1,0 +1,21 @@
+{
+  "session_id": "20261130-172455-a-tiny-brave-owl-exploring-the-starlit-a",
+  "idea": "A tiny brave owl exploring the starlit ancient ruins",
+  "state": "failed",
+  "progress": {
+    "total_segments": 2,
+    "completed": 0
+  },
+  "artifacts": {},
+  "error": "[image_gen] Both primary (black-forest-labs/FLUX.1-schnell) and fallback (AP123/SDXL-Lightning) failed. Last error: 'You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU'",
+  "script_keys": [
+    "script1",
+    "script2",
+    "script3",
+    "script4"
+  ],
+  "voice": "en-US-AriaNeural",
+  "mode": "images",
+  "selected_script": "script1",
+  "current_segment": "segment1"
+}

@@ -1,0 +1,12 @@
+{
+    "script1": {
+        "segment1": {
+            "image1": {
+                "prompt": "wide angle shot of two young women laughing on sunny campus, arms around each other, holding phones for selfies, snacks on lap, sunlight filtering through trees, vibrant colors, dynamic motion, carefree vibe, breezy cinematic shallow depth of field, golden hour glow, background blurred, friends radiating joy, gentle breeze rustling hair, leaves shimmering, warm atmosphere, intimate moment"
+            },
+            "image2": {
+                "prompt": "close-up tight shot focusing on their smiling faces, sunlight dappling their hair, one hand holding a snack, the other phone angled, background of campus foliage blurred, expression of pure joy, slight tilt, dynamic energy, golden light catches freckles, warm breeze lifts strands, intimate connection, vibrant colors, shallow focus, joyous atmosphere, moment captured timeless feeling"
+            }
+        }
+    }
+}

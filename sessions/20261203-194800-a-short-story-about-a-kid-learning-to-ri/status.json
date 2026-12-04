@@ -1,0 +1,21 @@
+{
+  "session_id": "20261203-194800-a-short-story-about-a-kid-learning-to-ri",
+  "idea": "A short story about a kid learning to ride a bicycle with help from dad",
+  "state": "failed",
+  "progress": {
+    "total_segments": 6,
+    "completed": 0
+  },
+  "artifacts": {},
+  "error": "[image_gen] Both primary (black-forest-labs/FLUX.1-schnell) and fallback (AP123/SDXL-Lightning) failed. Last error: 'You have exceeded your ZeroGPU runs limit. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU'",
+  "script_keys": [
+    "script1",
+    "script2",
+    "script3",
+    "script4"
+  ],
+  "selected_script": "script1",
+  "voice": "en-IN-NeerjaExpressiveNeural",
+  "mode": "videos",
+  "current_segment": "segment1"
+}
